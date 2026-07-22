@@ -97,7 +97,7 @@ export function renderAskToolCall(args: unknown, theme: ToolTheme) {
 	if (labels) {
 		text += theme.fg(
 			"dim",
-			` (${truncateToWidth(labels, UI_DIMENSIONS.callLabelTruncateWidth)})`
+			` (${truncateToWidth(labels, UI_DIMENSIONS.callLabelTruncateWidth).replaceAll("\x1b[0m", "")})`
 		);
 	}
 	return new Text(text, 0, 0);
